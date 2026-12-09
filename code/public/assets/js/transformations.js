@@ -163,6 +163,20 @@
         }
     };
 
+    var HOME_TRANSFORMATION = 'oodle';
+
+    /**
+     * Site path of a transformation's page. The home one lives at the root.
+     * @param {string} key - Key from the transformations registry
+     * @returns {string|null} Path, or null when the key is unknown
+     */
+    function getTransformationPath(key) {
+        if (!Object.prototype.hasOwnProperty.call(transformations, key)) {
+            return null;
+        }
+        return key === HOME_TRANSFORMATION ? '/' : '/' + key + '/';
+    }
+
     // ===================
     // Exports
     // ===================
@@ -180,6 +194,7 @@
         decodeURLEncoding: decodeURLEncoding,
         buildShareURL: buildShareURL,
         needsTransforming: needsTransforming,
+        getTransformationPath: getTransformationPath,
         // Registry
         transformations: transformations
     };

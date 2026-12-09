@@ -22,16 +22,19 @@ npm test
 
 ```
 code/public/
-├── index.html                    # Landing page with links to all transformations
-├── {oodle,wibble,...}/index.html # Individual transformation pages
+├── index.html                    # Home page: the Oodle transformation
+├── oodle/index.html              # Forwards to / (keeps ?name= share links)
+├── {wibble,snorfle,...}/index.html # Other transformation pages
 └── assets/
     ├── js/
     │   ├── transformations.js    # Pure transformation functions (testable)
-    │   ├── app.js                # Shared UI logic (speech, sharing, events)
+    │   ├── app.js                # Shared UI logic (speech, sharing, events, picker modal)
+    │   ├── ads.js                # Bottom AdSense bar; off until AD_CONFIG is filled in
     │   └── vendor/               # Vendored libraries
     └── css/styles.css
 test/
-└── transformations.test.js
+├── transformations.test.js
+└── ads.test.js
 ```
 
 ## Key Files
@@ -47,11 +50,17 @@ test/
 **app.js** - Shared app logic:
 - `WhimsicalApp.init({ transformationType })` - Initializes a transformation page
 - Handles text-to-speech, sharing, URL parameters, and events
+- The home icon opens a picker modal built from the `transformations` registry
+
+**ads.js** - Bottom ad bar:
+- Set `AD_CONFIG.client` (`ca-pub-...`) and `AD_CONFIG.slot` to turn ads on, and add `code/public/ads.txt`
+- Empty config: no bar in production, a dashed placeholder on localhost
+- The bar is 728x90 from 768px wide, 320x50 below; `--ad-height` in `styles.css` must match
 
 ## Adding a New Transformation
 
 1. Add the transformation function to `transformations.js`
 2. Add it to the `transformations` registry object
 3. Create a new directory and `index.html` (copy from existing)
-4. Add a card to the landing page `index.html`
+4. Nothing to add for the picker: its cards come from the registry
 5. Add tests to `test/transformations.test.js`

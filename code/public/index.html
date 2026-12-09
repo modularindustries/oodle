@@ -2,64 +2,50 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Whimsical Text Transformations</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Oodle</title>
 
+    <link rel="canonical" href="https://oodle.online/">
     <meta name="author" content="Nathaniel Waddell">
-    <meta name="description" content="A suite of silly text transformations. Oodle, Wibble, Snorfle, Bloop, Zazzle, and Flumph your way to fun!">
-    <meta name="og:description" content="A suite of silly text transformations. Oodle, Wibble, Snorfle, Bloop, Zazzle, and Flumph your way to fun!">
+    <meta name="description" content="After decades of research, top paid scientists have finally agreed on a standard for Oodling. Simply enter your name, and trust the experts.">
+    <meta name="og:description" content="After decades of research, top paid scientists have finally agreed on a standard for Oodling. Simply enter your name, and trust the experts.">
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.2.4/jquery.min.js"></script>
+    <script src="/assets/js/vendor/sweetalert-master/dist/sweetalert.min.js"></script>
+    <script src="/assets/js/vendor/typed.js/dist/typed.min.js"></script>
+    <script src="/assets/js/transformations.js"></script>
+    <script src="/assets/js/app.js"></script>
+    <script src="/assets/js/ads.js"></script>
 
     <link href="https://fonts.googleapis.com/css?family=Droid+Sans" rel="stylesheet" type="text/css">
     <link href="/assets/css/vendor/font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+    <link rel="stylesheet" type="text/css" href="/assets/js/vendor/sweetalert-master/dist/sweetalert.css">
     <link href="/assets/css/styles.css" rel="stylesheet" type="text/css">
 
-    <meta property="og:title" content="Whimsical Text Transformations">
+    <link rel="image_src" href="https://oodle.online/assets/img/thumbnail.png">
+    <meta property="fb:app_id" content="1294047613943527">
+    <meta property="og:title" content="Oodle">
     <meta property="og:type" content="website">
-    <meta property="og:url" content="http://oodle.online/">
-    <meta property="og:site_name" content="Whimsical Text Transformations">
+    <meta property="og:image" content="https://oodle.online/assets/img/thumbnail.png">
+    <meta property="og:image:url" content="https://oodle.online/assets/img/thumbnail.png">
+    <meta property="og:url" content="https://oodle.online/">
+    <meta property="og:site_name" content="Oodle">
 </head>
-<body class="landing">
+<body>
 
-<div class="landing-container">
-    <h1>Whimsical Text Transformations</h1>
-    <p class="tagline">Pick your poison. Enter some text. Prepare to giggle.</p>
+<label for="name">
+    <textarea name="name" id="name" spellcheck="false" autofocus></textarea>
+</label>
 
-    <div class="transformation-grid">
-        <a href="/oodle/" class="transformation-card" style="--card-color: #974B91;">
-            <h2>Oodle</h2>
-            <p class="description">Replaces vowels with "oodle"</p>
-            <p class="example"><span>Hello</span> <i class="fa fa-arrow-right"></i> <span>Hoodlelloodle</span></p>
-        </a>
-
-        <a href="/wibble/" class="transformation-card" style="--card-color: #E67E22;">
-            <h2>Wibble</h2>
-            <p class="description">Adds "ib" after consonants</p>
-            <p class="example"><span>Hello</span> <i class="fa fa-arrow-right"></i> <span>Hibeliblibo</span></p>
-        </a>
-
-        <a href="/snorfle/" class="transformation-card" style="--card-color: #3498DB;">
-            <h2>Snorfle</h2>
-            <p class="description">Adds "snorf" to each word</p>
-            <p class="example"><span>Hello</span> <i class="fa fa-arrow-right"></i> <span>Hellosnorf</span></p>
-        </a>
-
-        <a href="/bloop/" class="transformation-card" style="--card-color: #1ABC9C;">
-            <h2>Bloop</h2>
-            <p class="description">Adds "oop" after vowels</p>
-            <p class="example"><span>Hello</span> <i class="fa fa-arrow-right"></i> <span>Heoopllooop</span></p>
-        </a>
-
-        <a href="/zazzle/" class="transformation-card" style="--card-color: #F39C12;">
-            <h2>Zazzle</h2>
-            <p class="description">Replaces s and z with "zazzle"</p>
-            <p class="example"><span>Suzy</span> <i class="fa fa-arrow-right"></i> <span>Zazzleuzazzley</span></p>
-        </a>
-
-        <a href="/flumph/" class="transformation-card" style="--card-color: #E91E63;">
-            <h2>Flumph</h2>
-            <p class="description">Adds "lumph" after lip sounds</p>
-            <p class="example"><span>Bob</span> <i class="fa fa-arrow-right"></i> <span>Blumphoblumph</span></p>
-        </a>
+<div id="buttons">
+    <div id="controls">
+        <i class="fa fa-play audio play" aria-hidden="true"></i>
+        <i class="fa fa-pause audio pause" aria-hidden="true"></i>
     </div>
+    <button id="submit">Oodle</button>
+    <i class="fa fa-share" id="share" aria-hidden="true"></i>
+    <i class="fa fa-refresh" id="reset" aria-hidden="true"></i>
+    <i class="fa fa-home" id="home" aria-hidden="true" title="Pick a transformation"></i>
 </div>
 
 <div id="copyright">
@@ -69,7 +55,9 @@
 <a id="bitbucket" href="https://github.com/najawa/oodle" title="Fork it on GitHub"><i class="fa fa-github" aria-hidden="true"></i></a>
 
 <script>
-    document.querySelector('.date').textContent = new Date().getFullYear();
+    $(document).ready(function() {
+        WhimsicalApp.init({ transformationType: 'oodle' });
+    });
 </script>
 
 </body>
