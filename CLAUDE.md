@@ -53,8 +53,8 @@ test/
 - The home icon opens a picker modal built from the `transformations` registry
 
 **ads.js** - Bottom ad bar:
-- Set `AD_CONFIG.client` (`ca-pub-...`) and `AD_CONFIG.slot` to turn ads on, and add `code/public/ads.txt`
-- Empty config: no bar in production, a dashed placeholder on localhost
+- `AD_CONFIG.client` is set, so the live site loads the AdSense script (Google uses it to verify the site); `code/public/ads.txt` names the same publisher
+- Set `AD_CONFIG.slot` to an ad unit's slot id to show the bar. Without it: no bar in production, a dashed placeholder on localhost
 - The bar is 728x90 from 768px wide, 320x50 below; `--ad-height` in `styles.css` must match
 
 ## Adding a New Transformation

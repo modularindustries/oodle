@@ -38,3 +38,15 @@ describe('isLocalHost', () => {
         assert.strictEqual(Ads.isLocalHost('oodle.online'), false);
     });
 });
+
+describe('hasValidClient', () => {
+    it('should accept a publisher id without a slot', () => {
+        assert.strictEqual(Ads.hasValidClient({ client: 'ca-pub-1234567890123456', slot: '' }), true);
+    });
+
+    it('should reject a missing or malformed publisher id', () => {
+        assert.strictEqual(Ads.hasValidClient({ client: '', slot: '1' }), false);
+        assert.strictEqual(Ads.hasValidClient({ client: 'ca-pub-12', slot: '1' }), false);
+        assert.strictEqual(Ads.hasValidClient(undefined), false);
+    });
+});

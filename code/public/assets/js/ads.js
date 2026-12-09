@@ -1,8 +1,9 @@
 /**
  * Bottom ad bar (Google AdSense).
  *
- * Fill in AD_CONFIG to turn ads on. While it is empty no ad script is
- * loaded: production shows no bar, and a local server shows a dashed
+ * AD_CONFIG.client alone loads the AdSense script, which is how Google
+ * verifies the site. The ad bar itself needs AD_CONFIG.slot as well; until
+ * then production shows no bar, and a local server shows a dashed
  * placeholder so the layout can be checked.
  */
 
@@ -10,7 +11,7 @@
     'use strict';
 
     var AD_CONFIG = Object.freeze({
-        client: '', // AdSense publisher id, e.g. ca-pub-0000000000000000
+        client: 'ca-pub-5495164949971813', // AdSense publisher id
         slot: ''    // Ad unit slot id, e.g. 1234567890
     });
 
@@ -19,10 +20,12 @@
     var NARROW_SIZE = Object.freeze({ width: 320, height: 50 });
     var LOADER_URL = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=';
 
+    function hasValidClient(config) {
+        return Boolean(config) && /^ca-pub-\d{16}$/.test(config.client);
+    }
+
     function isValidAdConfig(config) {
-        return Boolean(config) &&
-            /^ca-pub-\d{16}$/.test(config.client) &&
-            /^\d+$/.test(config.slot);
+        return hasValidClient(config) && /^\d+$/.test(config.slot);
     }
 
     function pickAdSize(viewportWidth) {
@@ -70,7 +73,9 @@
         script.crossOrigin = 'anonymous';
         script.onerror = function() {
             // Blocked or offline: give the space back to the page.
-            document.body.classList.remove('has-ad-bar');
+            if (document.body) {
+                document.body.classList.remove('has-ad-bar');
+            }
             console.warn('Ad script could not be loaded; ad bar hidden.');
         };
         document.head.appendChild(script);
@@ -80,6 +85,12 @@
         var document = window.document;
         var local = isLocalHost(window.location.hostname);
         var enabled = isValidAdConfig(AD_CONFIG);
+
+        // The script goes on the live site as soon as the publisher id is
+        // known, so Google can verify ownership before an ad unit exists.
+        if (hasValidClient(AD_CONFIG) && !local) {
+            loadAdScript(document, AD_CONFIG.client);
+        }
 
         if (!enabled && !local) {
             return;
@@ -98,12 +109,15 @@
         document.body.classList.add('has-ad-bar');
 
         if (enabled) {
-            loadAdScript(document, AD_CONFIG.client);
+            if (local) {
+                loadAdScript(document, AD_CONFIG.client);
+            }
             (window.adsbygoogle = window.adsbygoogle || []).push({});
         }
     }
 
     var publicAPI = {
+        hasValidClient: hasValidClient,
         isValidAdConfig: isValidAdConfig,
         pickAdSize: pickAdSize,
         isLocalHost: isLocalHost
