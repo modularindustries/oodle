@@ -12,7 +12,7 @@
 
     var AD_CONFIG = Object.freeze({
         client: 'ca-pub-5495164949971813', // AdSense publisher id
-        slot: ''    // Ad unit slot id, e.g. 1234567890
+        slot: '9838481396' // Ad unit "oodle bottom bar"
     });
 
     var WIDE_BREAKPOINT = 768; // keep in step with styles.css
@@ -66,6 +66,26 @@
         return unit;
     }
 
+    /**
+     * AdSense marks the unit with data-ad-status once it has answered.
+     * When no ad came back, give the reserved space back to the page.
+     */
+    function collapseWhenUnfilled(window, unit) {
+        if (typeof window.MutationObserver !== 'function') {
+            return;
+        }
+        var observer = new window.MutationObserver(function() {
+            var status = unit.getAttribute('data-ad-status');
+            if (status === 'unfilled') {
+                window.document.body.classList.remove('has-ad-bar');
+            }
+            if (status) {
+                observer.disconnect();
+            }
+        });
+        observer.observe(unit, { attributes: true, attributeFilter: ['data-ad-status'] });
+    }
+
     function loadAdScript(document, client) {
         var script = document.createElement('script');
         script.async = true;
@@ -100,7 +120,9 @@
         var bar = createBar(document);
 
         if (enabled) {
-            bar.appendChild(createAdUnit(document, AD_CONFIG, size, local));
+            var unit = createAdUnit(document, AD_CONFIG, size, local);
+            collapseWhenUnfilled(window, unit);
+            bar.appendChild(unit);
         } else {
             bar.appendChild(createPlaceholder(document, size));
         }

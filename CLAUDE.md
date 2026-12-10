@@ -54,7 +54,7 @@ test/
 
 **ads.js** - Bottom ad bar:
 - `AD_CONFIG.client` is set, so the live site loads the AdSense script (Google uses it to verify the site); `code/public/ads.txt` names the same publisher
-- Set `AD_CONFIG.slot` to an ad unit's slot id to show the bar. Without it: no bar in production, a dashed placeholder on localhost
+- `AD_CONFIG.slot` is the "oodle bottom bar" display unit. The bar collapses when AdSense answers `data-ad-status="unfilled"`. With no slot: no bar in production, a dashed placeholder on localhost
 - The bar is 728x90 from 768px wide, 320x50 below; `--ad-height` in `styles.css` must match
 
 ## Adding a New Transformation
