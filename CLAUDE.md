@@ -59,12 +59,16 @@ test/
 
 ## Asset caching
 
-The production server sends `/assets/` with a 30-day `immutable` cache. The pages load `transformations.js`, `app.js`, `ads.js` and `styles.css` with a `?v=YYYYMMDD` stamp. When one of those files changes, bump the stamp in all six `index.html` pages, or returning visitors keep the old file.
+The production server sends `/assets/` with a 30-day `immutable` cache. The pages load `transformations.js`, `app.js`, `ads.js` and `styles.css` with a `?v=YYYYMMDD` stamp. When one of those files changes, bump the stamp in all six transformation pages and in `about/` and `privacy/` (which load `styles.css`), or returning visitors keep the old file. `test/content.test.js` fails when the stamps differ.
+
+## Written content
+
+Each transformation page has a static "How it works" section below the tool, and the site has `about/` and `privacy/` pages. The example tables are plain HTML: `test/content.test.js` checks every row against the real transformation function, so change a rule and its examples together.
 
 ## Adding a New Transformation
 
 1. Add the transformation function to `transformations.js`
 2. Add it to the `transformations` registry object
-3. Create a new directory and `index.html` (copy from existing)
+3. Create a new directory and `index.html` (copy from existing), then rewrite its "How it works" section and add it to the other pages' "More transformations" lists and to `about/`
 4. Nothing to add for the picker: its cards come from the registry
 5. Add tests to `test/transformations.test.js`

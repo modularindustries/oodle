@@ -12,14 +12,14 @@
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.2.4/jquery.min.js"></script>
     <script src="/assets/js/vendor/sweetalert-master/dist/sweetalert.min.js"></script>
     <script src="/assets/js/vendor/typed.js/dist/typed.min.js"></script>
-    <script src="/assets/js/transformations.js?v=20261210"></script>
-    <script src="/assets/js/app.js?v=20261210"></script>
-    <script src="/assets/js/ads.js?v=20261210"></script>
+    <script src="/assets/js/transformations.js?v=20261211"></script>
+    <script src="/assets/js/app.js?v=20261211"></script>
+    <script src="/assets/js/ads.js?v=20261211"></script>
 
     <link href="https://fonts.googleapis.com/css?family=Droid+Sans" rel="stylesheet" type="text/css">
     <link href="/assets/css/vendor/font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css">
     <link rel="stylesheet" type="text/css" href="/assets/js/vendor/sweetalert-master/dist/sweetalert.css">
-    <link href="/assets/css/styles.css?v=20261210" rel="stylesheet" type="text/css">
+    <link href="/assets/css/styles.css?v=20261211" rel="stylesheet" type="text/css">
 
     <meta property="og:title" content="Snorfle">
     <meta property="og:type" content="website">
@@ -27,6 +27,8 @@
     <meta property="og:site_name" content="Snorfle">
 </head>
 <body>
+
+<section id="stage">
 
 <label for="name">
     <textarea name="name" id="name" spellcheck="false" autofocus></textarea>
@@ -48,6 +50,55 @@
 </div>
 
 <a id="bitbucket" href="https://github.com/najawa/oodle" title="Fork it on GitHub"><i class="fa fa-github" aria-hidden="true"></i></a>
+
+<a id="more" href="#how">How Snorfle works <i class="fa fa-angle-down" aria-hidden="true"></i></a>
+
+</section>
+
+<main class="content" id="how">
+    <h1>How Snorfle works</h1>
+    <p>Snorfle adds &quot;snorf&quot; to the end of every word. The letters inside each word do not change.</p>
+    <p>A word is any run of letters and numbers, so punctuation splits words apart. Commas and exclamation marks stay where they were, and the snorf lands just before them.</p>
+
+    <h2>Examples</h2>
+    <table class="examples">
+        <thead>
+            <tr><th scope="col">You type</th><th scope="col">Snorfle says</th></tr>
+        </thead>
+        <tbody>
+            <tr><td class="example-in">Hello</td><td class="example-out">Hellosnorf</td></tr>
+            <tr><td class="example-in">Suzy Bob</td><td class="example-out">Suzysnorf Bobsnorf</td></tr>
+            <tr><td class="example-in">Nathaniel</td><td class="example-out">Nathanielsnorf</td></tr>
+            <tr><td class="example-in">Happy birthday, Mom!</td><td class="example-out">Happysnorf birthdaysnorf, Momsnorf!</td></tr>
+        </tbody>
+    </table>
+
+    <h2>Things to try</h2>
+    <ul>
+        <li>A full name with a middle name, for three snorfs in a row.</li>
+        <li>A number, such as 42. Numbers count as words too.</li>
+        <li>A sentence with lots of short words. Every one of them gets a snorf.</li>
+    </ul>
+
+    <h2>Listen and share</h2>
+    <p>Type a name or a sentence in the big box at the top of the page, then press the Snorfle button or the Enter key. Your browser reads the result aloud with its built-in voice. The play and pause icons replay or stop the reading, and the circular arrow clears the box.</p>
+    <p>The share icon gives you a link that opens this page with your text already filled in, ready for a friend to press the button. The text travels inside the link itself, so do not share anything private that way.</p>
+
+    <h2>More transformations</h2>
+    <ul>
+        <li><a href="/">Oodle</a>: replaces vowels with &quot;oodle&quot;.</li>
+        <li><a href="/wibble/">Wibble</a>: adds &quot;ib&quot; after consonants.</li>
+        <li><a href="/bloop/">Bloop</a>: adds &quot;oop&quot; after vowels.</li>
+        <li><a href="/zazzle/">Zazzle</a>: replaces s and z with &quot;zazzle&quot;.</li>
+        <li><a href="/flumph/">Flumph</a>: adds &quot;lumph&quot; after lip sounds.</li>
+    </ul>
+</main>
+
+<footer class="site-footer">
+    <a href="/about/">About</a>
+    <a href="/privacy/">Privacy</a>
+    <a href="https://github.com/najawa/oodle">Source on GitHub</a>
+</footer>
 
 <script>
     $(document).ready(function() {

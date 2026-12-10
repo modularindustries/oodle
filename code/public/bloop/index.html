@@ -12,14 +12,14 @@
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.2.4/jquery.min.js"></script>
     <script src="/assets/js/vendor/sweetalert-master/dist/sweetalert.min.js"></script>
     <script src="/assets/js/vendor/typed.js/dist/typed.min.js"></script>
-    <script src="/assets/js/transformations.js?v=20261210"></script>
-    <script src="/assets/js/app.js?v=20261210"></script>
-    <script src="/assets/js/ads.js?v=20261210"></script>
+    <script src="/assets/js/transformations.js?v=20261211"></script>
+    <script src="/assets/js/app.js?v=20261211"></script>
+    <script src="/assets/js/ads.js?v=20261211"></script>
 
     <link href="https://fonts.googleapis.com/css?family=Droid+Sans" rel="stylesheet" type="text/css">
     <link href="/assets/css/vendor/font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css">
     <link rel="stylesheet" type="text/css" href="/assets/js/vendor/sweetalert-master/dist/sweetalert.css">
-    <link href="/assets/css/styles.css?v=20261210" rel="stylesheet" type="text/css">
+    <link href="/assets/css/styles.css?v=20261211" rel="stylesheet" type="text/css">
 
     <meta property="og:title" content="Bloop">
     <meta property="og:type" content="website">
@@ -27,6 +27,8 @@
     <meta property="og:site_name" content="Bloop">
 </head>
 <body>
+
+<section id="stage">
 
 <label for="name">
     <textarea name="name" id="name" spellcheck="false" autofocus></textarea>
@@ -48,6 +50,55 @@
 </div>
 
 <a id="bitbucket" href="https://github.com/najawa/oodle" title="Fork it on GitHub"><i class="fa fa-github" aria-hidden="true"></i></a>
+
+<a id="more" href="#how">How Bloop works <i class="fa fa-angle-down" aria-hidden="true"></i></a>
+
+</section>
+
+<main class="content" id="how">
+    <h1>How Bloop works</h1>
+    <p>Bloop adds &quot;oop&quot; after every vowel (a, e, i, o and u). Consonants, the letter y, spaces and punctuation are left alone.</p>
+    <p>The vowel itself stays, so the word is still readable underneath. A word that already ends in o gets a very long finish: Hello ends in &quot;ooop&quot;.</p>
+
+    <h2>Examples</h2>
+    <table class="examples">
+        <thead>
+            <tr><th scope="col">You type</th><th scope="col">Bloop says</th></tr>
+        </thead>
+        <tbody>
+            <tr><td class="example-in">Hello</td><td class="example-out">Heoopllooop</td></tr>
+            <tr><td class="example-in">Suzy Bob</td><td class="example-out">Suoopzy Booopb</td></tr>
+            <tr><td class="example-in">Nathaniel</td><td class="example-out">Naoopthaoopnioopeoopl</td></tr>
+            <tr><td class="example-in">Happy birthday, Mom!</td><td class="example-out">Haoopppy biooprthdaoopy, Mooopm!</td></tr>
+        </tbody>
+    </table>
+
+    <h2>Things to try</h2>
+    <ul>
+        <li>A name with double vowels, such as Aaron or Lee.</li>
+        <li>The word &quot;oops&quot;. It was asking for it.</li>
+        <li>A name with no a, e, i, o or u, such as Lynn. Bloop leaves it alone.</li>
+    </ul>
+
+    <h2>Listen and share</h2>
+    <p>Type a name or a sentence in the big box at the top of the page, then press the Bloop button or the Enter key. Your browser reads the result aloud with its built-in voice. The play and pause icons replay or stop the reading, and the circular arrow clears the box.</p>
+    <p>The share icon gives you a link that opens this page with your text already filled in, ready for a friend to press the button. The text travels inside the link itself, so do not share anything private that way.</p>
+
+    <h2>More transformations</h2>
+    <ul>
+        <li><a href="/">Oodle</a>: replaces vowels with &quot;oodle&quot;.</li>
+        <li><a href="/wibble/">Wibble</a>: adds &quot;ib&quot; after consonants.</li>
+        <li><a href="/snorfle/">Snorfle</a>: adds &quot;snorf&quot; to each word.</li>
+        <li><a href="/zazzle/">Zazzle</a>: replaces s and z with &quot;zazzle&quot;.</li>
+        <li><a href="/flumph/">Flumph</a>: adds &quot;lumph&quot; after lip sounds.</li>
+    </ul>
+</main>
+
+<footer class="site-footer">
+    <a href="/about/">About</a>
+    <a href="/privacy/">Privacy</a>
+    <a href="https://github.com/najawa/oodle">Source on GitHub</a>
+</footer>
 
 <script>
     $(document).ready(function() {
