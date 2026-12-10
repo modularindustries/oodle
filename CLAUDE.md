@@ -57,6 +57,10 @@ test/
 - `AD_CONFIG.slot` is the "oodle bottom bar" display unit. The bar collapses when AdSense answers `data-ad-status="unfilled"`. With no slot: no bar in production, a dashed placeholder on localhost
 - The bar is 728x90 from 768px wide, 320x50 below; `--ad-height` in `styles.css` must match
 
+## Asset caching
+
+The production server sends `/assets/` with a 30-day `immutable` cache. The pages load `transformations.js`, `app.js`, `ads.js` and `styles.css` with a `?v=YYYYMMDD` stamp. When one of those files changes, bump the stamp in all six `index.html` pages, or returning visitors keep the old file.
+
 ## Adding a New Transformation
 
 1. Add the transformation function to `transformations.js`
