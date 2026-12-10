@@ -12,14 +12,14 @@
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.2.4/jquery.min.js"></script>
     <script src="/assets/js/vendor/sweetalert-master/dist/sweetalert.min.js"></script>
     <script src="/assets/js/vendor/typed.js/dist/typed.min.js"></script>
-    <script src="/assets/js/transformations.js?v=20261210"></script>
-    <script src="/assets/js/app.js?v=20261210"></script>
-    <script src="/assets/js/ads.js?v=20261210"></script>
+    <script src="/assets/js/transformations.js?v=20261211"></script>
+    <script src="/assets/js/app.js?v=20261211"></script>
+    <script src="/assets/js/ads.js?v=20261211"></script>
 
     <link href="https://fonts.googleapis.com/css?family=Droid+Sans" rel="stylesheet" type="text/css">
     <link href="/assets/css/vendor/font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css">
     <link rel="stylesheet" type="text/css" href="/assets/js/vendor/sweetalert-master/dist/sweetalert.css">
-    <link href="/assets/css/styles.css?v=20261210" rel="stylesheet" type="text/css">
+    <link href="/assets/css/styles.css?v=20261211" rel="stylesheet" type="text/css">
 
     <meta property="og:title" content="Zazzle">
     <meta property="og:type" content="website">
@@ -27,6 +27,8 @@
     <meta property="og:site_name" content="Zazzle">
 </head>
 <body>
+
+<section id="stage">
 
 <label for="name">
     <textarea name="name" id="name" spellcheck="false" autofocus></textarea>
@@ -48,6 +50,55 @@
 </div>
 
 <a id="bitbucket" href="https://github.com/najawa/oodle" title="Fork it on GitHub"><i class="fa fa-github" aria-hidden="true"></i></a>
+
+<a id="more" href="#how">How Zazzle works <i class="fa fa-angle-down" aria-hidden="true"></i></a>
+
+</section>
+
+<main class="content" id="how">
+    <h1>How Zazzle works</h1>
+    <p>Zazzle swaps every s and every z for the word &quot;zazzle&quot;. All other letters, spaces and punctuation stay the same.</p>
+    <p>Capital S and capital Z are swapped too, so Suzy starts with a small z. A name with no s or z comes back unchanged, which is Zazzle telling you to pick a sparklier name.</p>
+
+    <h2>Examples</h2>
+    <table class="examples">
+        <thead>
+            <tr><th scope="col">You type</th><th scope="col">Zazzle says</th></tr>
+        </thead>
+        <tbody>
+            <tr><td class="example-in">Suzy</td><td class="example-out">zazzleuzazzley</td></tr>
+            <tr><td class="example-in">Susan</td><td class="example-out">zazzleuzazzlean</td></tr>
+            <tr><td class="example-in">Mississippi</td><td class="example-out">Mizazzlezazzleizazzlezazzleippi</td></tr>
+            <tr><td class="example-in">Happy birthday, Sis!</td><td class="example-out">Happy birthday, zazzleizazzle!</td></tr>
+        </tbody>
+    </table>
+
+    <h2>Things to try</h2>
+    <ul>
+        <li>A name full of s sounds, such as Sebastian or Jessica.</li>
+        <li>The word &quot;pizzazz&quot;, for four zazzles in one word.</li>
+        <li>A plural, such as &quot;cats and dogs&quot;.</li>
+    </ul>
+
+    <h2>Listen and share</h2>
+    <p>Type a name or a sentence in the big box at the top of the page, then press the Zazzle button or the Enter key. Your browser reads the result aloud with its built-in voice. The play and pause icons replay or stop the reading, and the circular arrow clears the box.</p>
+    <p>The share icon gives you a link that opens this page with your text already filled in, ready for a friend to press the button. The text travels inside the link itself, so do not share anything private that way.</p>
+
+    <h2>More transformations</h2>
+    <ul>
+        <li><a href="/">Oodle</a>: replaces vowels with &quot;oodle&quot;.</li>
+        <li><a href="/wibble/">Wibble</a>: adds &quot;ib&quot; after consonants.</li>
+        <li><a href="/snorfle/">Snorfle</a>: adds &quot;snorf&quot; to each word.</li>
+        <li><a href="/bloop/">Bloop</a>: adds &quot;oop&quot; after vowels.</li>
+        <li><a href="/flumph/">Flumph</a>: adds &quot;lumph&quot; after lip sounds.</li>
+    </ul>
+</main>
+
+<footer class="site-footer">
+    <a href="/about/">About</a>
+    <a href="/privacy/">Privacy</a>
+    <a href="https://github.com/najawa/oodle">Source on GitHub</a>
+</footer>
 
 <script>
     $(document).ready(function() {
