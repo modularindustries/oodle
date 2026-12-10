@@ -68,4 +68,4 @@ test/
 
 ## License
 
-Copyright Nathaniel Waddell
+Copyright Modular Industries LLC
