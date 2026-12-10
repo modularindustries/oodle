@@ -65,3 +65,28 @@ describe('privacy page', () => {
         assert.ok(html.includes('aboutads.info'));
     });
 });
+
+describe('Google Analytics tag', () => {
+    const MEASUREMENT_ID = 'G-7PKWNDQ1FP';
+    const sitePaths = ['/'].concat(keys.map((key) => T.getTransformationPath(key)), ['/about/', '/privacy/']);
+
+    Array.from(new Set(sitePaths)).forEach((sitePath) => {
+        it(sitePath + ' loads the tag first in <head> and configures it', () => {
+            const html = readPage(sitePath);
+            const head = html.slice(html.indexOf('<head>'), html.indexOf('</head>'));
+            assert.ok(head.includes('https://www.googletagmanager.com/gtag/js?id=' + MEASUREMENT_ID), 'missing gtag.js');
+            assert.ok(head.includes("gtag('config', '" + MEASUREMENT_ID + "', { page_location: location.origin + location.pathname });"), 'missing config call without the query string');
+            assert.ok(head.indexOf('googletagmanager') < head.indexOf('<meta'), 'tag must come right after <head>');
+        });
+    });
+
+    it('/oodle/ redirect page does not count a page view', () => {
+        assert.ok(!readPage('/oodle/').includes('googletagmanager'));
+    });
+
+    it('privacy page discloses Google Analytics', () => {
+        const html = readPage('/privacy/');
+        assert.ok(html.includes('Google Analytics'));
+        assert.ok(html.includes('https://tools.google.com/dlpage/gaoptout'));
+    });
+});

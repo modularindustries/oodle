@@ -1,6 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7PKWNDQ1FP"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        // Leave the ?name= text out of the page address sent to Analytics.
+        gtag('config', 'G-7PKWNDQ1FP', { page_location: location.origin + location.pathname });
+    </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Privacy | Oodle</title>
@@ -19,7 +28,7 @@
 
     <h1>Privacy</h1>
     <p class="updated">Last updated: December 2026</p>
-    <p>This page covers oodle.online and its transformation pages. The short version: the site has no accounts, does not ask who you are, and shows one advertisement served by Google.</p>
+    <p>This page covers oodle.online and its transformation pages. The short version: the site has no accounts, does not ask who you are, counts visits with Google Analytics, and shows one advertisement served by Google.</p>
 
     <h2>The text you type</h2>
     <p>The transformations run in your browser. Pressing the button does not send your text to this site.</p>
@@ -30,7 +39,11 @@
     </ul>
 
     <h2>What this site stores</h2>
-    <p>The site's own code does not set cookies and does not save anything in your browser's storage. Like most websites, the server that hosts these pages may keep standard access logs, such as the time of a request, the address requested and the IP address it came from.</p>
+    <p>The site's own code does not set cookies and does not save anything in your browser's storage. Google Analytics and Google AdSense, described below, do set cookies. Like most websites, the server that hosts these pages may keep standard access logs, such as the time of a request, the address requested and the IP address it came from.</p>
+
+    <h2>Analytics</h2>
+    <p>Every page loads Google Analytics, which counts visits: which pages are opened, roughly where visitors are, and what device and browser they use. It sets cookies to tell a returning browser from a new one. The page address it receives leaves out the text you typed.</p>
+    <p>Google explains what it collects in <a href="https://www.google.com/policies/privacy/partners/">How Google uses data when you use our partners' sites or apps</a>. You can stop Google Analytics in your browser with the <a href="https://tools.google.com/dlpage/gaoptout">Google Analytics opt-out add-on</a>.</p>
 
     <h2>Advertising</h2>
     <p>The transformation pages show a banner advertisement through Google AdSense.</p>
