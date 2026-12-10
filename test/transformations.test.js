@@ -325,3 +325,19 @@ describe('transformations registry', () => {
         });
     });
 });
+
+describe('getTransformationPath', () => {
+    it('should put the home transformation at the site root', () => {
+        assert.strictEqual(T.getTransformationPath('oodle'), '/');
+    });
+
+    it('should give every other transformation its own directory', () => {
+        assert.strictEqual(T.getTransformationPath('wibble'), '/wibble/');
+        assert.strictEqual(T.getTransformationPath('flumph'), '/flumph/');
+    });
+
+    it('should return null for an unknown transformation', () => {
+        assert.strictEqual(T.getTransformationPath('nope'), null);
+        assert.strictEqual(T.getTransformationPath('toString'), null);
+    });
+});

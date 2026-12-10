@@ -45,6 +45,19 @@
             hasThisBeenTransformed();
         });
 
+        // Home button opens the transformation picker
+        var picker = createPicker(transformationType);
+        $('#home').attr({ role: 'button', tabindex: '0', 'aria-haspopup': 'dialog' })
+            .removeAttr('aria-hidden')
+            .on('click', picker.open)
+            .on('keydown', function(event) {
+                if (event.keyCode === 13 || event.keyCode === 32) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    picker.open();
+                }
+            });
+
         function determineIntroduction(name, url, transformName) {
             var param = Transformations.getQueryParam(name, url);
             if (param === null) {
@@ -98,6 +111,9 @@
             // Enter key triggers transform
             $(window).keydown(function(event) {
                 if (event.keyCode === 13) {
+                    if (picker.isOpen()) {
+                        return; // Enter follows the focused card instead
+                    }
                     event.preventDefault();
                     transform();
                 }
@@ -174,11 +190,6 @@
                 $('.pause').hide();
                 window.speechSynthesis.cancel();
             });
-
-            // Home button
-            $('#home').click(function() {
-                window.location.href = '/';
-            });
         }
 
         function transform() {
@@ -237,6 +248,83 @@
 
             window.speechSynthesis.speak(msg);
         }
+    }
+
+    /**
+     * Build one picker card linking to a transformation's page.
+     */
+    function createPickerCard(key, transformation, isCurrent) {
+        var card = $('<a class="transformation-card"></a>')
+            .attr('href', Transformations.getTransformationPath(key));
+
+        // jQuery 2 cannot set custom properties through .css()
+        card[0].style.setProperty('--card-color', transformation.color);
+
+        if (isCurrent) {
+            card.attr('aria-current', 'page');
+        }
+
+        var example = $('<p class="example"></p>')
+            .append($('<span></span>').text(transformation.example.input))
+            .append(' <i class="fa fa-arrow-right" aria-hidden="true"></i> ')
+            .append($('<span></span>').text(transformation.example.output));
+
+        return card
+            .append($('<h2></h2>').text(transformation.name))
+            .append($('<p class="description"></p>').text(transformation.description))
+            .append(example);
+    }
+
+    /**
+     * Modal that lets the visitor pick a transformation.
+     * @param {string} currentType - Key of the transformation on this page
+     * @returns {{open: Function, close: Function, isOpen: Function}}
+     */
+    function createPicker(currentType) {
+        var registry = Transformations.transformations;
+        var grid = $('<div class="transformation-grid"></div>');
+
+        Object.keys(registry).forEach(function(key) {
+            grid.append(createPickerCard(key, registry[key], key === currentType));
+        });
+
+        var closeButton = $('<button type="button" class="picker-close" aria-label="Close">&times;</button>');
+        var dialog = $('<div class="picker-dialog" role="dialog" aria-modal="true" aria-labelledby="picker-title"></div>')
+            .append(closeButton)
+            .append('<h1 id="picker-title">Pick a transformation</h1>')
+            .append(grid);
+        var overlay = $('<div id="picker" hidden></div>').append(dialog);
+
+        $('body').append(overlay);
+
+        function isOpen() {
+            return !overlay.prop('hidden');
+        }
+
+        function open() {
+            overlay.prop('hidden', false);
+            var current = grid.find('[aria-current]');
+            (current.length ? current : grid.find('a').first()).focus();
+        }
+
+        function close() {
+            overlay.prop('hidden', true);
+            $('#name').focus();
+        }
+
+        closeButton.on('click', close);
+        overlay.on('click', function(event) {
+            if (event.target === overlay[0]) {
+                close();
+            }
+        });
+        $(document).on('keydown', function(event) {
+            if (event.keyCode === 27 && isOpen()) {
+                close();
+            }
+        });
+
+        return { open: open, close: close, isOpen: isOpen };
     }
 
     // Export
